@@ -126,10 +126,10 @@ footer{font-size:12.5px;color:var(--ink2);max-width:1320px;margin:0 auto;padding
 <main>
 
 <section class="hero">
-  <h1>Stress-testing surgical vision AI before it reaches the operating room</h1>
+  <h1>Stress-testing surgical vision AI before it reaches the OR</h1>
   <p class="sub">AI that highlights anatomy on live laparoscopic video is reaching clinical use. Surgical Test Bench
     is an automated, repeatable test bench. It takes real, expert-labeled surgical frames, adds operating-room
-    conditions one at a time and at graded severity, and records exactly when and how the highlighting fails.
+    conditions one at a time and at graded severity, and records when and how the highlighting fails.
     The conditions include smoke, instruments, motion blur, low light and video compression.</p>
   <div class="tiles" id="hero-tiles"></div>
   <div class="note">Research prototype (MVP), non-clinical. Results come from two research segmentation models on a
@@ -139,8 +139,9 @@ footer{font-size:12.5px;color:var(--ink2);max-width:1320px;margin:0 auto;padding
 
 <section id="why">
   <h2>Why this matters</h2>
-  <p class="lede">Live anatomy overlays are moving from research into regulated products. The evidence regulators
-    ask for is hardest to get exactly where the overlays are most likely to fail.</p>
+  <p class="lede">Live anatomy overlays are moving from research into regulated products. Regulators need to know
+  the performance boundaries of these products and their failure models to help refine indications of use and test 
+  claims.</p>
   <div class="two">
     <div>
       <h3>The regulatory moment</h3>
@@ -174,24 +175,21 @@ footer{font-size:12.5px;color:var(--ink2);max-width:1320px;margin:0 auto;padding
   </div>
   <h3>The bottleneck</h3>
   <p>Clinical studies and retrospective test sets measure average accuracy on whatever frames were collected. They
-    rarely answer the questions above, for four reasons.</p>
+    rarely are able to answer the questions above, for four reasons.</p>
   <ul>
-    <li>Footage of these conditions is rare and unlabeled. The conditions include dense smoke, an instrument across
-      the duct, motion blur and a dim camera.</li>
-    <li>Nothing else is held fixed, so you can't tell which condition caused a failure.</li>
+    <li>Stressor conditions for AI models can be rare or poorly collected.</li>
+    <li>Nothing else is held fixed, so you can't tell which condition causes a failure under what scenario.</li>
     <li>You can't control the severity of the condition, e.g. "what happens at twice the smoke?".</li>
-    <li>Collecting and labeling enough of these cases costs time and money.</li>
+    <li>Collecting and labeling enough of these cases costs time and money. Entities trying to get FDA authorization for their AI models are 
+      not well motivated to find extensive exmaples of where their models fail.</li>
   </ul>
-  <p>The bench changes one condition at a time on the same frame, so every stressed frame has a <b>clean twin</b>.
-    Each failure is a paired, controlled observation, with a record that reproduces it.</p>
+  <p>This test bench changes one condition at a time on the same frame in simulation, so every stressed frame has a <b>clean twin</b> (a control).</p>
   <h3>Independent evidence states that averages hide these failures</h3>
   <p>Validation guidance developed with 92 international experts (<a href="https://doi.org/10.1038/s41551-026-01841-1" target="_blank" rel="noopener">Reinke et al., <i>Nature Biomedical Engineering</i>, 2026</a>) reaches the same conclusion: reporting one
     average score across all frames conceals how surgical AI fails. In their
     worked example, seven instrument-segmentation algorithms looked stable overall. But when restricted to real frames with a
-    given visual artifact like smoke or motion, their performance dropped sharply. These
-    conditions are common: in their data, smoke appeared in about a third of frames and underexposure in about a
-    fifth. They recommend reporting performance separately for such conditions, and estimating uncertainty by
-    patient rather than by frame. This bench does both.</p>
+    given visual artifact like smoke or motion, their performance dropped sharply. They recommend reporting performance separately 
+    for such conditions, and estimating uncertainty by patient rather than by frame. This bench does both.</p>
   <h3>What controlled simulation adds</h3>
   <p>Filtering real frames by condition shows that a condition matters. It can't show how much, or why:</p>
   <ul>
@@ -206,7 +204,7 @@ footer{font-size:12.5px;color:var(--ink2);max-width:1320px;margin:0 auto;padding
     is therefore attributable to the stressor, and it reads as a <b>degradation curve</b>: accuracy against
     severity, for each model and each anatomical structure, including severities seldom captured on video. The two
     approaches are complementary. Real-frame stratification shows which conditions matter in practice; controlled
-    simulation measures where and how fast each model breaks down. The paper's example segments instruments; the
+    simulation measures where and how fast each model breaks down. The paper referred to above segments instruments; this
     bench measures the anatomy overlays themselves, and checks its simulated failures against real frames
     (<a href="#real">real-frame check</a>).</p>
   <p style="font-size:12.5px;color:var(--ink2)">Regulatory summary from SKA Labs' internal landscape review (December 2026). It is context, not regulatory or legal advice.</p>
@@ -292,8 +290,8 @@ footer{font-size:12.5px;color:var(--ink2);max-width:1320px;margin:0 auto;padding
 
 <section id="holds">
   <h2>Where the models hold up, and where they break</h2>
-  <p class="lede">A bench that fails everything says nothing, so the conditions the models survive are part of the
-    evidence. A level <b>holds up</b> when the confidence interval rules out a drop larger than 0.05 Dice and new
+  <p class="lede">The bench describes the performance boundaries of the models which includes where they succeed
+    and fail. A level <b>holds up</b> when the confidence interval rules out a drop larger than 0.05 Dice and new
     failures stay at the noise floor. It <b>breaks</b> when a larger drop is shown, or new failures rise above the
     floor. Otherwise it is <b>inconclusive</b>: too few videos to tell. Click a row to see it in the explorer.</p>
   <table id="holds-table"></table>
@@ -355,7 +353,6 @@ footer{font-size:12.5px;color:var(--ink2);max-width:1320px;margin:0 auto;padding
 
 <section id="limits">
   <h2>Limits and intended use</h2>
-  <p class="lede">What this evidence is, and what it isn't.</p>
   <ul>
     <li><b>Small, single-source data.</b> <span data-fact="n_frames"></span> bench frames from 10 test videos of one
       public dataset. The cystic artery appears in only 5 videos. Many instrument results are inconclusive for that
