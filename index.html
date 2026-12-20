@@ -179,20 +179,19 @@ footer{font-size:12.5px;color:var(--ink2);max-width:1320px;margin:0 auto;padding
     <li>Footage of these conditions is rare and unlabeled. The conditions include dense smoke, an instrument across
       the duct, motion blur and a dim camera.</li>
     <li>Nothing else is held fixed, so you can't tell which condition caused a failure.</li>
-    <li>You can't ask "what happens at twice the smoke?".</li>
-    <li>Collecting and labeling enough of these cases costs years and millions.</li>
+    <li>You can't control the severity of the condition, e.g. "what happens at twice the smoke?".</li>
+    <li>Collecting and labeling enough of these cases costs time and money.</li>
   </ul>
   <p>The bench changes one condition at a time on the same frame, so every stressed frame has a <b>clean twin</b>.
-    Each failure is a paired, controlled observation, with a record that reproduces it exactly.</p>
-  <h3>Independent evidence that averages hide these failures</h3>
-  <p>Validation guidance developed with 92 international experts (<a href="https://doi.org/10.1038/s41551-026-01841-1" target="_blank" rel="noopener">Reinke et al., <i>Nature Biomedical Engineering</i>, 2026</a>) reaches the same diagnosis: reporting one
-    average score across all frames conceals how surgical AI fails under the conditions that matter most. In their
-    worked example, seven instrument-segmentation algorithms looked stable overall. Restricted to real frames with a
-    given visual artifact, performance dropped sharply. Median Dice was 0.34 lower on frames with intersecting
-    instruments and 0.24 lower on underexposed frames, with smaller but clear drops for smoke and motion. These
+    Each failure is a paired, controlled observation, with a record that reproduces it.</p>
+  <h3>Independent evidence states that averages hide these failures</h3>
+  <p>Validation guidance developed with 92 international experts (<a href="https://doi.org/10.1038/s41551-026-01841-1" target="_blank" rel="noopener">Reinke et al., <i>Nature Biomedical Engineering</i>, 2026</a>) reaches the same conclusion: reporting one
+    average score across all frames conceals how surgical AI fails. In their
+    worked example, seven instrument-segmentation algorithms looked stable overall. But when restricted to real frames with a
+    given visual artifact like smoke or motion, their performance dropped sharply. These
     conditions are common: in their data, smoke appeared in about a third of frames and underexposure in about a
     fifth. They recommend reporting performance separately for such conditions, and estimating uncertainty by
-    patient rather than by frame. The bench does both by design.</p>
+    patient rather than by frame. This bench does both.</p>
   <h3>What controlled simulation adds</h3>
   <p>Filtering real frames by condition shows that a condition matters. It can't show how much, or why:</p>
   <ul>
